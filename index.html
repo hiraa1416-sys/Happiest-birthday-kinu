@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case No. Birthday | Advocate Special</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#0b0b0f;color:#f5eeda;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:rgba(11,11,15,.92);border-bottom:1px solid #c9a227;z-index:10}
+.logo{font-family:'Playfair Display',serif;color:#c9a227;font-weight:800;letter-spacing:1px}
+nav a{color:#f5eeda;text-decoration:none;margin-left:16px;font-size:14px}
+nav a:hover{color:#c9a227}
+.page{display:none;min-height:100vh;padding:110px 20px 50px;text-align:center;animation:fade .7s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;border:1px solid #c9a227;color:#c9a227;padding:7px 16px;border-radius:30px;font-size:12px;letter-spacing:2px;margin-bottom:20px}
+h1,h2{font-family:'Playfair Display',serif;line-height:1.15}
+h1{font-size:clamp(38px,8vw,72px)}
+h2{font-size:clamp(30px,6vw,50px);margin-bottom:18px}
+.gold{color:#c9a227}
+p{max-width:700px;margin:18px auto;line-height:1.8;color:#ddd6c2}
+.btn{background:#c9a227;color:#111;border:none;padding:14px 28px;border-radius:30px;font-weight:600;cursor:pointer;margin:10px;transition:.3s}
+.btn:hover{transform:translateY(-3px);background:#e3bc35}
+.btn.outline{background:transparent;color:#c9a227;border:1px solid #c9a227}
+.card{max-width:760px;margin:25px auto;background:#15151d;border:1px solid #c9a22755;border-radius:18px;padding:28px;text-align:left;box-shadow:0 20px 50px #0008}
+.card li{margin:14px 0 14px 20px;line-height:1.7}
+.hidden{display:none}
+.stamp{display:inline-block;border:3px solid #c9a227;color:#c9a227;padding:10px 22px;transform:rotate(-6deg);font-family:'Playfair Display',serif;font-size:24px;margin:25px}
+.scale{font-size:70px;margin:15px}
+footer{padding:25px;text-align:center;color:#999;border-top:1px solid #333;font-size:13px}
+.confetti{position:fixed;top:-10px;width:8px;height:14px;z-index:20;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">⚖️ ADVOCATE</div>
+<div>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('notice')">Notice</a>
+<a href="#" onclick="showPage('charges')">Charges</a>
+<a href="#" onclick="showPage('verdict')">Verdict</a>
+</div>
+</nav>
+
+<section id="home" class="page active">
+<div class="badge">IN THE COURT OF FRIENDSHIP</div>
+<div class="scale">⚖️</div>
+<h1>Case No. <span class="gold">Birthday</span></h1>
+<p><b>Versus</b><br>The Most Special Advocate</p>
+<p>Aaj ki tareekh mein ek khaas case pesh hai. Mulzim par ilzaam hai ke woh bohot acha dost hai, aur aaj uski birthday hai.</p>
+<button class="btn" onclick="showPage('notice')">Open The Case File</button>
+</section>
+
+<section id="notice" class="page">
+<div class="badge">OFFICIAL NOTICE</div>
+<h2>You Are Hereby <span class="gold">Summoned</span></h2>
+<div class="card">
+<p style="text-align:left;margin:0">
+Dear <b>Advocate Sahab</b>,<br><br>
+Aap ko is notice ke zariye inform kiya jata hai ke aaj aap ki birthday hai, is liye aap ko khush rehna, muskurana aur cake khana lazmi hai.<br><br>
+Is order ki khilaf warzi par aap ko extra pyaar aur duayen di jayengi.
+</p>
+</div>
+<button class="btn" onclick="showPage('charges')">View Charges</button>
+<button class="btn outline" onclick="showPage('home')">Back</button>
+</section>
+
+<section id="charges" class="page">
+<div class="badge">LIST OF CHARGES</div>
+<h2>Ilzamaat <span class="gold">Darj Hain</span></h2>
+<div class="card">
+<ul>
+<li><b>Charge 01:</b> Aap bohot ache aur caring dost hain.</li>
+<li><b>Charge 02:</b> Aap kabhi kabhi bina wajah gussa kar lete hain.</li>
+<li><b>Charge 03:</b> Aap ki dosti bohot qeemti hai.</li>
+<li><b>Charge 04:</b> Aap har mushkil mein saath khade hote hain.</li>
+</ul>
+</div>
+<button class="btn" onclick="document.getElementById('evidence').classList.toggle('hidden')">Click For Evidence</button>
+<div id="evidence" class="card hidden">
+<p style="margin:0">Evidence ye hai ke itni daant ke baad bhi main aap ke liye gift bhi layi hun aur website bhi banayi hai. Is se bara saboot aur kya hoga? 🥺</p>
+</div>
+<br>
+<button class="btn" onclick="showPage('verdict')">Final Verdict Dekho</button>
+</section>
+
+<section id="verdict" class="page">
+<div class="badge">FINAL JUDGEMENT</div>
+<h2>Verdict <span class="gold">Sunaya Jata Hai</span></h2>
+<div class="stamp">HAPPY BIRTHDAY</div>
+<p>Tamam sabooton ko dekhne ke baad court is nateejay par pohanchi hai ke aap ek behtareen dost aur behtareen advocate hain.</p>
+<p><b>Saza ye hai:</b> Aap ko hamesha kamyab, khush aur sehatmand rehna hoga. Allah aap ko bohot izzat, rizq aur kamyabi de. Ameen.</p>
+<button class="btn" onclick="celebrate()">Accept The Verdict 🎂</button>
+<p id="msg" class="gold" style="font-weight:600"></p>
+</section>
+
+<footer>Prepared with respect | Case Closed With Love</footer>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+function celebrate(){
+document.getElementById('msg').innerText='Verdict Accepted. Happy Birthday Advocate Sahab! 🎉';
+for(let i=0;i<90;i++){
+let c=document.createElement('div');
+c.className='confetti';
+c.style.left=Math.random()*100+'vw';
+c.style.background=['#c9a227','#fff','#8a6d1f'][Math.floor(Math.random()*3)];
+c.style.animationDelay=Math.random()+'s';
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+}
+</script>
+</body>
+</html>
