@@ -32,6 +32,9 @@ p{max-width:700px;margin:18px auto;line-height:1.8;color:#ddd6c2}
 footer{padding:25px;text-align:center;color:#999;border-top:1px solid #333;font-size:13px}
 .confetti{position:fixed;top:-10px;width:8px;height:14px;z-index:20;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.slider{width:100%;max-width:350px;height:420px;margin:20px auto 5px;position:relative;overflow:hidden;border-radius:18px;border:2px solid #c9a227;box-shadow:0 10px 25px rgba(0,0,0,.5)}
+.slide{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;opacity:0;transition:opacity 1s}
+.slide.active{opacity:1}
 </style>
 </head>
 <body>
@@ -83,6 +86,13 @@ Is order ko follow karny par ap ko extra pyaar or dher sari duaen de jaengi.
 <button class="btn" onclick="document.getElementById('evidence').classList.toggle('hidden')">Click For Evidence</button>
 <div id="evidence" class="card hidden">
 <p style="margin:0">Evidence ye h ke itni daant ke baad bhi m hamesha ap sath rhna chahongi bacha coz us dant ky pechy ka pyar mujh bht achy sy dikh jata kabhi kahn nai jana chahongi hamesha sath rahongi. Is se bara saboot aur kya chahye?</p>
+<div class="slider">
+<img class="slide active" src="IMG-20261128-WA0014.jpg">
+<img class="slide" src="IMG-20261222-WA0039.jpg">
+<img class="slide" src="IMG-20261222-WA0048.jpg">
+<img class="slide" src="IMG-20261222-WA0054.jpg">
+<img class="slide" src="IMG-20261222-WA0055.jpg">
+</div>
 </div>
 <br>
 <button class="btn" onclick="showPage('verdict')">Final Verdict Dekho</button>
@@ -121,6 +131,13 @@ document.body.appendChild(c);
 setTimeout(()=>c.remove(),4000);
 }
 }
+let slides=document.querySelectorAll('.slide');
+let current=0;
+setInterval(()=>{
+slides[current].classList.remove('active');
+current=(current+1)%slides.length;
+slides[current].classList.add('active');
+},3000);
 </script>
 </body>
 </html>
